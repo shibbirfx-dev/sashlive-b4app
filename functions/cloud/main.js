@@ -197,69 +197,75 @@ Parse.Cloud.define('sendGift', async (request) => {
 
   const coinCost = gift.get('coins') || 0;
 
-  return await Parse.Object.fetchAll([
-    { className: '_User', id: senderId },
-    { className: '_User', id: hostId },
-  ]).then(async ([senderObj, hostObj]) => {
-    if (!senderObj || !hostObj) throw new Parse.Error(Parse.Error.OBJECT_NOT_FOUND, 'User not found');
+  // Fetch sender and host users
+  const senderQuery = new Parse.Query(Parse.User);
+  const hostQuery = new Parse.Query(Parse.User);
+  
+  const [senderObj, hostObj] = await Promise.all([
+    senderQuery.get(senderId, { useMasterKey: true }).catch(() => null),
+    hostQuery.get(hostId, { useMasterKey: true }).catch(() => null),
+  ]);
 
-    const senderCoins = senderObj.get('coins') || 0;
-    if (senderCoins < coinCost) {
-      throw new Parse.Error(Parse.Error.OPERATION_FORBIDDEN, 'Insufficient coins');
+  if (!senderObj || !hostObj) {
+    throw new Parse.Error(Parse.Error.OBJECT_NOT_FOUND, 'User not found');
+  }
+
+  const senderCoins = senderObj.get('coins') || 0;
+  if (senderCoins < coinCost) {
+    throw new Parse.Error(Parse.Error.OPERATION_FORBIDDEN, 'Insufficient coins');
+  }
+
+  const diamondCredit = Math.floor(coinCost * HOST_CUT);
+  const agencyId = hostObj.get('agencyId');
+  let agencyCommission = 0;
+  
+  if (agencyId) {
+    agencyCommission = Math.floor(diamondCredit * AGENCY_CUT);
+  }
+  const hostDiamonds = diamondCredit - agencyCommission;
+
+  senderObj.increment('coins', -coinCost);
+  senderObj.increment('totalGiftsSent', coinCost);
+
+  hostObj.increment('diamonds', hostDiamonds);
+  hostObj.increment('totalGiftsReceived', coinCost);
+
+  await Parse.Object.saveAll([senderObj, hostObj], { useMasterKey: true });
+
+  if (agencyId && agencyCommission > 0) {
+    const agencyQuery = new Parse.Query('Agency');
+    const agency = await agencyQuery.get(agencyId).catch(() => null);
+    if (agency) {
+      agency.increment('totalEarnings', agencyCommission);
+      await agency.save(null, { useMasterKey: true });
     }
+  }
 
-    const diamondCredit = Math.floor(coinCost * HOST_CUT);
-    const agencyId = hostObj.get('agencyId');
-    let agencyCommission = 0;
-    
-    if (agencyId) {
-      agencyCommission = Math.floor(diamondCredit * AGENCY_CUT);
+  if (liveId) {
+    const liveQuery = new Parse.Query('Live');
+    const live = await liveQuery.get(liveId).catch(() => null);
+    if (live) {
+      live.increment('totalGifts', coinCost);
+      await live.save(null, { useMasterKey: true });
     }
-    const hostDiamonds = diamondCredit - agencyCommission;
+  }
 
-    senderObj.increment('coins', -coinCost);
-    senderObj.increment('totalGiftsSent', coinCost);
+  const transaction = new Parse.Object('GiftTransaction');
+  transaction.set('senderId', senderId);
+  transaction.set('receiverId', hostId);
+  transaction.set('giftId', giftId);
+  transaction.set('giftName', gift.get('name'));
+  transaction.set('coins', coinCost);
+  transaction.set('diamonds', diamondCredit);
+  transaction.set('liveId', liveId);
+  await transaction.save(null, { useMasterKey: true });
 
-    hostObj.increment('diamonds', hostDiamonds);
-    hostObj.increment('totalGiftsReceived', coinCost);
-
-    await Parse.Object.saveAll([senderObj, hostObj], { useMasterKey: true });
-
-    if (agencyId && agencyCommission > 0) {
-      const agencyQuery = new Parse.Query('Agency');
-      const agency = await agencyQuery.get(agencyId).catch(() => null);
-      if (agency) {
-        agency.increment('totalEarnings', agencyCommission);
-        await agency.save(null, { useMasterKey: true });
-      }
-    }
-
-    if (liveId) {
-      const liveQuery = new Parse.Query('Live');
-      const live = await liveQuery.get(liveId).catch(() => null);
-      if (live) {
-        live.increment('totalGifts', coinCost);
-        await live.save(null, { useMasterKey: true });
-      }
-    }
-
-    const transaction = new Parse.Object('GiftTransaction');
-    transaction.set('senderId', senderId);
-    transaction.set('receiverId', hostId);
-    transaction.set('giftId', giftId);
-    transaction.set('giftName', gift.get('name'));
-    transaction.set('coins', coinCost);
-    transaction.set('diamonds', diamondCredit);
-    transaction.set('liveId', liveId);
-    await transaction.save(null, { useMasterKey: true });
-
-    return {
-      success: true,
-      coinsDebited: coinCost,
-      diamondsCredit: diamondCredit,
-      transactionId: transaction.id,
-    };
-  });
+  return {
+    success: true,
+    coinsDebited: coinCost,
+    diamondsCredit: diamondCredit,
+    transactionId: transaction.id,
+  };
 });
 
 // ── Withdraw Diamonds ──────────────────────────────────────────────────────

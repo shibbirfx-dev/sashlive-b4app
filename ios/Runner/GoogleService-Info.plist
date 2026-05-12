@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  IMPORTANT: Replace this file with your actual GoogleService-Info.plist from Firebase Console
+  
+  Steps to get your GoogleService-Info.plist:
+  1. Go to https://console.firebase.google.com
+  2. Select your project (sashlive-15a4a)
+  3. Go to Project Settings > General
+  4. Under "Your apps", click on the iOS app
+  5. Click "Download GoogleService-Info.plist"
+  6. Replace this file with the downloaded one
+  
+  This placeholder allows the project to compile but Firebase features will NOT work
+  until you replace it with the real configuration.
+-->
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>434676400601-4po6uinlg8j0eqc8hngpa72oos2fn6hg.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.434676400601-4po6uinlg8j0eqc8hngpa72oos2fn6hg</string>
+	<key>API_KEY</key>
+	<string>YOUR_IOS_API_KEY</string>
+	<key>GCM_SENDER_ID</key>
+	<string>434676400601</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.sashtech.sashlive</string>
+	<key>PROJECT_ID</key>
+	<string>sashlive-15a4a</string>
+	<key>STORAGE_BUCKET</key>
+	<string>sashlive-15a4a.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false/>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false/>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true/>
+	<key>IS_GCM_ENABLED</key>
+	<true/>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true/>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:434676400601:ios:PLACEHOLDER_IOS_APP_ID</string>
+	<key>DATABASE_URL</key>
+	<string>https://sashlive-15a4a-default-rtdb.asia-southeast1.firebasedatabase.app</string>
+</dict>
+</plist>

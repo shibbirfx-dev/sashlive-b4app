@@ -180,17 +180,32 @@ void main() {
 // --- Parse Initialisation --------------------------------------------------
 Future<void> _initParseSafe() async {
   try {
+    // Validate Parse configuration before initializing
+    // In debug mode, we warn but continue; in release mode, this will throw
+    try {
+      app_config.ParseConfig.validate();
+    } catch (e) {
+      if (kReleaseMode) {
+        rethrow;
+      } else {
+        debugPrint('[Parse] WARNING: $e');
+        debugPrint('[Parse] Running with placeholder credentials - Parse operations will fail.');
+      }
+    }
+
     await Parse().initialize(
       app_config.ParseConfig.applicationId,
       app_config.ParseConfig.serverUrl,
       clientKey: app_config.ParseConfig.clientKey,
       autoSendSessionId: true,
+      liveQueryUrl: app_config.ParseConfig.liveQueryUrl,
+      debug: kDebugMode,
     );
 
     debugPrint('[Parse] Initialized successfully');
   } catch (e, s) {
     debugPrint('[Parse] Init error: $e\n$s');
-    // Non-fatal - app continues in degraded mode when Parse is unavailable
+    // Non-fatal in debug - app continues in degraded mode when Parse is unavailable
   }
 }
 

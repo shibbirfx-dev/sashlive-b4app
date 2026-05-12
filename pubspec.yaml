@@ -55,6 +55,7 @@ dependencies:
   parse_server_sdk_flutter: ^10.7.0
   firebase_core: ^3.15.1
   firebase_auth: ^5.7.0
+  firebase_messaging: ^15.2.5
   shared_preferences: ^2.5.2
   flutter_secure_storage: ^9.2.4
   google_sign_in: ^6.2.2
@@ -126,6 +127,7 @@ flutter:
     - assets/lottie/
     - assets/sounds/
     - assets/svga/
+    - assets/animations/
 
   fonts:
     - family: Poppins

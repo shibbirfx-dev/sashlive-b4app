@@ -52,3 +52,38 @@
 # General: preserve line numbers for crash reports
 -keepattributes SourceFile,LineNumberTable
 -renamesourcefileattribute SourceFile
+
+# Flutter Secure Storage
+-keep class androidx.security.crypto.** { *; }
+-keep class com.google.crypto.tink.** { *; }
+-dontwarn androidx.security.crypto.**
+-dontwarn com.google.crypto.tink.**
+
+# Local Auth (Biometric)
+-keep class androidx.biometric.** { *; }
+-dontwarn androidx.biometric.**
+
+# Google Sign In
+-keep class com.google.android.gms.auth.** { *; }
+-dontwarn com.google.android.gms.auth.**
+
+# Facebook Login
+-keep class com.facebook.** { *; }
+-dontwarn com.facebook.**
+
+# Mixpanel
+-keep class com.mixpanel.** { *; }
+-dontwarn com.mixpanel.**
+
+# Gson (used by various SDKs)
+-keepattributes Signature
+-keepattributes *Annotation*
+-keep class sun.misc.Unsafe { *; }
+-keep class com.google.gson.** { *; }
+
+# Kotlin Coroutines
+-keepnames class kotlinx.coroutines.internal.MainDispatcherFactory {}
+-keepnames class kotlinx.coroutines.CoroutineExceptionHandler {}
+-keepclassmembernames class kotlinx.** {
+    volatile <fields>;
+}
