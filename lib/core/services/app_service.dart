@@ -8,8 +8,12 @@ import 'package:sashlive/core/theme/app_theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AppService extends GetxService {
-  late SharedPreferences prefs;
-  late PackageInfo packageInfo;
+  // Private nullable fields — initialized asynchronously in _init().
+  // Always access via the safe wrapper methods (getString, setBool, etc.)
+  // rather than touching _prefs directly, to avoid LateInitializationError
+  // if a caller accesses this service before _init() has completed.
+  SharedPreferences? _prefs;
+  PackageInfo? _packageInfo;
 
   final RxBool isFirstLaunch = true.obs;
   final RxString appVersion = ''.obs;
@@ -49,17 +53,17 @@ class AppService extends GetxService {
 
   Future<void> _init() async {
     try {
-      prefs = await SharedPreferences.getInstance();
-      packageInfo = await PackageInfo.fromPlatform();
-      appVersion.value = packageInfo.version;
-      final installKey = 'first_launch_${packageInfo.buildNumber}';
-      isFirstLaunch.value = prefs.getBool(installKey) ?? true;
+      _prefs = await SharedPreferences.getInstance();
+      _packageInfo = await PackageInfo.fromPlatform();
+      appVersion.value = _packageInfo!.version;
+      final installKey = 'first_launch_${_packageInfo!.buildNumber}';
+      isFirstLaunch.value = _prefs!.getBool(installKey) ?? true;
       if (isFirstLaunch.value) {
-        await prefs.setBool(installKey, false);
+        await _prefs!.setBool(installKey, false);
       }
 
       // Load saved locale
-      final localeCode = prefs.getString('locale');
+      final localeCode = _prefs!.getString('locale');
       if (localeCode != null) {
         final parts = localeCode.split('_');
         currentLocale.value =
@@ -69,11 +73,11 @@ class AppService extends GetxService {
       }
 
       // Load saved theme
-      final savedTheme = prefs.getString('theme') ?? 'dark';
+      final savedTheme = _prefs!.getString('theme') ?? 'dark';
       currentTheme.value = savedTheme;
       Get.changeTheme(AppTheme.forId(savedTheme));
 
-      // Clean up expired moments on app resume
+      // Clean up expired moments on app resume (fire-and-forget, non-blocking)
       _cleanupExpiredMoments();
     } catch (e) {
       debugPrint('[AppService] Initialization error: $e');
@@ -86,7 +90,7 @@ class AppService extends GetxService {
   /// Save locale preference
   Future<void> setLocale(Locale locale) async {
     currentLocale.value = locale;
-    await prefs.setString(
+    await _prefs?.setString(
         'locale', '${locale.languageCode}_${locale.countryCode ?? ''}',);
     Get.updateLocale(locale);
   }
@@ -94,7 +98,7 @@ class AppService extends GetxService {
   /// Apply and persist the selected theme
   Future<void> setTheme(String themeId) async {
     currentTheme.value = themeId;
-    await prefs.setString('theme', themeId);
+    await _prefs?.setString('theme', themeId);
     // System theme is resolved dynamically via MediaQuery in main.dart
     if (themeId != 'system') {
       Get.changeTheme(AppTheme.forId(themeId));
@@ -103,7 +107,7 @@ class AppService extends GetxService {
 
   /// Clean up moments older than 24 hours (24h TTL)
   Future<void> _cleanupExpiredMoments() async {
-    final lastCleanup = prefs.getInt('last_moment_cleanup') ?? 0;
+    final lastCleanup = _prefs?.getInt('last_moment_cleanup') ?? 0;
     final now = DateTime.now().millisecondsSinceEpoch;
 
     // Only cleanup if more than 1 hour has passed since last cleanup
@@ -137,31 +141,31 @@ class AppService extends GetxService {
     } catch (e) {
       debugPrint('[AppService] Moment cleanup error: $e');
     }
-    await prefs.setInt('last_moment_cleanup', now);
+    await _prefs?.setInt('last_moment_cleanup', now);
   }
 
   /// Check if this is the first launch
   bool get isFirstTime => isFirstLaunch.value;
 
   Future<void> setString(String key, String value) async {
-    await prefs.setString(key, value);
+    await _prefs?.setString(key, value);
   }
 
-  String? getString(String key) => prefs.getString(key);
+  String? getString(String key) => _prefs?.getString(key);
 
   Future<void> setBool(String key, bool value) async {
-    await prefs.setBool(key, value);
+    await _prefs?.setBool(key, value);
   }
 
-  bool? getBool(String key) => prefs.getBool(key);
+  bool? getBool(String key) => _prefs?.getBool(key);
 
   Future<void> setInt(String key, int value) async {
-    await prefs.setInt(key, value);
+    await _prefs?.setInt(key, value);
   }
 
-  int? getInt(String key) => prefs.getInt(key);
+  int? getInt(String key) => _prefs?.getInt(key);
 
   Future<void> clear() async {
-    await prefs.clear();
+    await _prefs?.clear();
   }
 }

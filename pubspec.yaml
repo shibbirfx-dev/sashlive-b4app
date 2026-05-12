@@ -123,7 +123,9 @@ flutter:
   assets:
     - assets/images/
     - assets/icons/
-    - .env
+    - assets/lottie/
+    - assets/sounds/
+    - assets/svga/
 
   fonts:
     - family: Poppins

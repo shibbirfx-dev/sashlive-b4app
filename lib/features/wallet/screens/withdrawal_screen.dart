@@ -221,7 +221,10 @@ class _WithdrawalScreenState extends State<WithdrawalScreen>
   }
 
   Widget _buildAccountFields() {
-    final method = _payMethods.firstWhere((m) => m['id'] == _selectedMethod);
+    final method = _payMethods.firstWhere(
+      (m) => m['id'] == _selectedMethod,
+      orElse: () => _payMethods.first,
+    );
     return Column(
       children: [
         // Account holder name
@@ -338,7 +341,10 @@ class _WithdrawalScreenState extends State<WithdrawalScreen>
   Widget _buildSummary(WalletController ctrl) {
     final usd = _usdAmount;
     final diamonds = _diamondsNeeded;
-    final method = _payMethods.firstWhere((m) => m['id'] == _selectedMethod);
+    final method = _payMethods.firstWhere(
+      (m) => m['id'] == _selectedMethod,
+      orElse: () => _payMethods.first,
+    );
     final feePercent = _getFeePercent(_selectedMethod);
     final fee = usd * feePercent;
     final net = usd - fee;

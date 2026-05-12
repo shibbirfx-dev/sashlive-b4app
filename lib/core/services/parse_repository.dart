@@ -267,7 +267,7 @@ class ParseRepository extends GetxService {
       if (response.success && response.result != null) {
         return response.result;
       } else {
-        throw response.error?.message ?? "Cloud Function $name failed";
+        throw Exception(response.error?.message ?? "Cloud Function $name failed");
       }
     });
   }

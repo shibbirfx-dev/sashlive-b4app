@@ -161,8 +161,11 @@ class _DuetReelScreenState extends State<DuetReelScreen>
                   ),
                   const SizedBox(width: 4),
                   Text(
-                    _layouts.firstWhere(
-                        (l) => l['id'] == _selectedLayout)['label'] as String,
+                    (_layouts.firstWhere(
+                          (l) => l['id'] == _selectedLayout,
+                          orElse: () => _layouts.first,
+                        )['label'] as String?) ??
+                        '',
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 12,

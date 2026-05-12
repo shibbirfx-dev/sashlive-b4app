@@ -86,7 +86,9 @@ class SeatData {
         orElse: () => SeatState.empty,
       ),
       occupiedAt:
-          map['occupiedAt'] != null ? DateTime.parse(map['occupiedAt'] as String) : null,
+          map['occupiedAt'] != null
+              ? DateTime.tryParse((map['occupiedAt'] as String?) ?? '')
+              : null,
     );
   }
 }
@@ -453,8 +455,11 @@ class VoiceChatController extends GetxController {
       onAudioVolumeIndication:
           (connection, speakers, speakerNumber, totalVolume) {
         for (var speaker in speakers) {
-          audioLevels[speaker.uid!] = speaker.volume!;
-          _updateSeatSpeakingState(speaker.uid!, speaker.volume! > 10);
+          final uid = speaker.uid;
+          final volume = speaker.volume;
+          if (uid == null || volume == null) continue;
+          audioLevels[uid] = volume;
+          _updateSeatSpeakingState(uid, volume > 10);
         }
       },
       onError: (err, msg) {
@@ -534,7 +539,7 @@ class VoiceChatController extends GetxController {
 
     micQueue.add(request);
 
-    if (!_isMock) {
+    if (!_isMock && currentRoom.value != null) {
       // Production: add to Parse mic queue
       await ParseRepository.to.addDoc('MicQueueRequest', {
         'liveId': currentRoom.value!.id,

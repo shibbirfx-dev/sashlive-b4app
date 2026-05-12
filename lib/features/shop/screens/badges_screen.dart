@@ -218,7 +218,10 @@ class _BadgesScreenState extends State<BadgesScreen>
   }
 
   Widget _buildEquippedPreview() {
-    final badge = _badges.firstWhere((b) => b['id'] == _equippedBadge);
+    final badge = _badges.firstWhere(
+      (b) => b['id'] == _equippedBadge,
+      orElse: () => _badges.first,
+    );
     return Container(
       margin: const EdgeInsets.all(16),
       padding: const EdgeInsets.all(14),

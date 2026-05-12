@@ -65,7 +65,7 @@ class GamesController extends GetxController {
         if (user == null) return;
 
         final userData = await _parseRepo.getById('users', user.uid);
-        if (userData == null) throw 'User not found';
+        if (userData == null) throw Exception('User not found');
         
         final lastClaimValue = userData['lastGameBonusClaim'];
         DateTime? lastClaim;
@@ -133,7 +133,7 @@ class GamesController extends GetxController {
 
     try {
       final user = Get.find<AuthController>().currentUser.value;
-      if (user == null) throw 'User not authenticated';
+      if (user == null) throw Exception('User not authenticated');
 
       final params = {
         'gameType': gameType,

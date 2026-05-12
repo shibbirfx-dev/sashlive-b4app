@@ -98,10 +98,14 @@ class BattlePassScreen extends GetView<BattlePassController> {
                         .toList();
                     if (tierRewards.isEmpty) return const SizedBox();
 
-                    final freeReward =
-                        tierRewards.firstWhere((r) => !r.isPremium);
-                    final premiumReward =
-                        tierRewards.firstWhere((r) => r.isPremium);
+                    final freeReward = tierRewards.firstWhere(
+                      (r) => !r.isPremium,
+                      orElse: () => tierRewards.first,
+                    );
+                    final premiumReward = tierRewards.firstWhere(
+                      (r) => r.isPremium,
+                      orElse: () => tierRewards.first,
+                    );
 
                     return _RewardRow(
                       tier: tier,

@@ -150,7 +150,11 @@ class NobilityController extends GetxController {
       return;
     }
 
-    final tier = nobilityTiers.firstWhere((t) => t['level'] == level);
+    final tier = nobilityTiers.firstWhere(
+      (t) => t['level'] == level,
+      orElse: () => <String, dynamic>{},
+    );
+    if (tier.isEmpty) return;
     final confirmed = await Get.dialog<bool>(
       AlertDialog(
         backgroundColor: AppColors.card,
@@ -205,10 +209,10 @@ class NobilityController extends GetxController {
       final expiresAt = DateTime.now().add(const Duration(days: 30));
 
       final userData = await _parseRepo.getById('users', uid);
-      if (userData == null) throw 'User not found';
+      if (userData == null) throw Exception('User not found');
       
       final currentCoins = (userData['coins'] as int?) ?? 0;
-      if (currentCoins < price) throw 'Insufficient coins';
+      if (currentCoins < price) throw Exception('Insufficient coins');
 
       // Update user nobility
       await _parseRepo.update('users', uid, {

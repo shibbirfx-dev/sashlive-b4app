@@ -38,8 +38,8 @@ class GdprService extends GetxService {
 
       final user = await ParseUser.currentUser() as ParseUser?;
       if (user == null) return null;
-
-      final uid = user.objectId!;
+      final uid = user.objectId;
+      if (uid == null) return null;
       final export = <String, dynamic>{
         'exportedAt': DateTime.now().toIso8601String(),
         'userId': uid,
@@ -120,8 +120,8 @@ class GdprService extends GetxService {
 
       final user = await ParseUser.currentUser() as ParseUser?;
       if (user == null) return false;
-
-      final uid = user.objectId!;
+      final uid = user.objectId;
+      if (uid == null) return false;
 
       // Step 1: Delete data in flat collections (20%)
       deletionProgress.value = 0.2;
@@ -176,7 +176,7 @@ class GdprService extends GetxService {
 
       if (!MockService.enabled) {
         final user = await ParseUser.currentUser() as ParseUser?;
-        if (user != null) {
+        if (user != null && user.objectId != null) {
           await _parseRepo.updateDoc('_User', user.objectId!, {
             'consent': {
               'analytics': analytics,

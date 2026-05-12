@@ -150,7 +150,7 @@ class _LanguageSettingsScreenState extends State<LanguageSettingsScreen> {
                     color: AppColors.primary, size: 18),
                 const SizedBox(width: 8),
                 Text(
-                  'Current: ${_languages.firstWhere((l) => l.code == _selected).name}',
+                  'Current: ${_languages.firstWhere((l) => l.code == _selected, orElse: () => _languages.first).name}',
                   style: const TextStyle(
                     color: AppColors.primary,
                     fontSize: 13,
@@ -245,7 +245,10 @@ class _LanguageSettingsScreenState extends State<LanguageSettingsScreen> {
   }
 
   void _applyLanguage() {
-    final lang = _languages.firstWhere((l) => l.code == _selected);
+    final lang = _languages.firstWhere(
+      (l) => l.code == _selected,
+      orElse: () => _languages.first,
+    );
     HapticFeedback.mediumImpact();
     try {
       final parts = _selected.split('_');

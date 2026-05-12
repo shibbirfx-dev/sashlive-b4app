@@ -276,7 +276,11 @@ class _IdentityTab extends StatelessWidget {
             ),
             _ReviewRow(
               'ID Type',
-              idTypes.firstWhere((t) => t['id'] == selectedIdType)['label']!,
+              idTypes.firstWhere(
+                    (t) => t['id'] == selectedIdType,
+                    orElse: () => const {'label': ''},
+                  )['label'] ??
+                  '',
             ),
             const _ReviewRow('Documents', '3 uploaded'),
             const _ReviewRow('Status', 'Ready to submit'),

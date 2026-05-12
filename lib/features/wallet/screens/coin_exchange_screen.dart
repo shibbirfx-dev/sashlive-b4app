@@ -31,8 +31,10 @@ class _CoinExchangeScreenState extends State<CoinExchangeScreen> {
     _Currency('MYR', 'Malaysian Ringgit', 'RM', 47000),
   ];
 
-  _Currency get _currentCurrency =>
-      _currencies.firstWhere((c) => c.code == _selectedCurrency);
+  _Currency get _currentCurrency => _currencies.firstWhere(
+        (c) => c.code == _selectedCurrency,
+        orElse: () => _currencies.first,
+      );
 
   void _onCoinsChanged(String v) {
     final coins = int.tryParse(v.replaceAll(',', '')) ?? 0;

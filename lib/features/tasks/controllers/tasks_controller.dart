@@ -181,7 +181,7 @@ class TasksController extends GetxController {
               wallet.diamonds.value = (response.result['newDiamonds'] as num?)?.toInt() ?? wallet.diamonds.value;
             }
           } else {
-            throw response.error?.message ?? 'Failed to claim reward';
+            throw Exception(response.error?.message ?? 'Failed to claim reward');
           }
         } catch (e) {
           Get.log('[TasksController] claimReward error: $e');

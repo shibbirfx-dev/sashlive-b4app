@@ -102,10 +102,10 @@ class TournamentMatch {
           orElse: () => MatchStatus.scheduled,
         ),
         scheduledAt: m['scheduledAt'] != null
-            ? DateTime.parse(m['scheduledAt'] as String)
+            ? DateTime.tryParse((m['scheduledAt'] as String?) ?? '')
             : null,
         completedAt: m['completedAt'] != null
-            ? DateTime.parse(m['completedAt'] as String)
+            ? DateTime.tryParse((m['completedAt'] as String?) ?? '')
             : null,
       );
 
@@ -778,10 +778,10 @@ class TournamentController extends GetxController {
         orElse: () => TournamentStatus.upcoming,
       ),
       startDate: data['startDate'] != null
-          ? DateTime.parse(data['startDate'] as String)
+          ? (DateTime.tryParse((data['startDate'] as String?) ?? '') ?? DateTime.now())
           : DateTime.now(),
       endDate: data['endDate'] != null
-          ? DateTime.parse(data['endDate'] as String)
+          ? (DateTime.tryParse((data['endDate'] as String?) ?? '') ?? DateTime.now().add(const Duration(days: 7)))
           : DateTime.now().add(const Duration(days: 7)),
       participants: participants,
       bracket: bracket,

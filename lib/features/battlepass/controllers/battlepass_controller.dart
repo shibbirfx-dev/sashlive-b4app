@@ -125,7 +125,7 @@ class BattlePassController extends GetxController {
         if (endDateValue is DateTime) {
            seasonEndDate.value = endDateValue;
         } else if (endDateValue is Map && endDateValue['__type'] == 'Date') {
-           seasonEndDate.value = DateTime.parse(endDateValue['iso']);
+           seasonEndDate.value = DateTime.tryParse(endDateValue['iso']?.toString() ?? '') ?? seasonEndDate.value;
         }
 
         if (seasonEndDate.value != null) {

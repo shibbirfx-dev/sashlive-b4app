@@ -150,7 +150,7 @@ class VipController extends GetxController {
       if (userData == null) return false;
       
       final currentCoins = (userData['coins'] as num?)?.toInt() ?? 0;
-      if (currentCoins < tier.monthlyPrice) throw 'Insufficient coins';
+      if (currentCoins < tier.monthlyPrice) throw Exception('Insufficient coins');
 
       final expiresAt = DateTime.now().add(const Duration(days: 30));
       

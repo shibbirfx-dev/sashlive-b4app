@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:parse_server_sdk_flutter/parse_server_sdk_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -16,6 +17,10 @@ class PartyRoomController extends GetxController {
   final RxBool isRoomOwner = false.obs;
   final RxList<Map<String, dynamic>> seats = <Map<String, dynamic>>[].obs;
   final RxList<Map<String, dynamic>> comments = <Map<String, dynamic>>[].obs;
+
+  // Stream subscriptions for room updates — must be cancelled on leave/close.
+  StreamSubscription<Map<String, dynamic>?>? _roomUpdateSub;
+  StreamSubscription<List<Map<String, dynamic>>>? _roomCommentsSub;
 
   bool get _isMock => MockService.enabled;
 
@@ -139,13 +144,15 @@ class PartyRoomController extends GetxController {
     try {
       if (_isMock) return;
 
-      ParseRepository.to.docStream('PartyRoom', roomId.value).listen((data) {
+      _roomUpdateSub?.cancel();
+      _roomUpdateSub = ParseRepository.to.docStream('PartyRoom', roomId.value).listen((data) {
         if (data != null) {
           viewerCount.value = data['viewerCount'] as int? ?? 0;
         }
       });
 
-      ParseRepository.to
+      _roomCommentsSub?.cancel();
+      _roomCommentsSub = ParseRepository.to
           .collectionStream('Comment', where: [['roomId', '==', roomId.value]], orderBy: 'createdAt', descending: true, limit: 50)
           .listen((snapshot) {
         // Reverse so oldest comment is first
@@ -589,6 +596,12 @@ class PartyRoomController extends GetxController {
   }
 
   Future<void> leaveRoom() async {
+    // Cancel stream subscriptions first so no more updates arrive.
+    _roomUpdateSub?.cancel();
+    _roomUpdateSub = null;
+    _roomCommentsSub?.cancel();
+    _roomCommentsSub = null;
+
     if (_isMock) return;
     if (roomId.value.isNotEmpty) {
       try {

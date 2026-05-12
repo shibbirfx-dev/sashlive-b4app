@@ -61,9 +61,10 @@ class ReportModel {
       evidenceUrls: List<String>.from(map['evidenceUrls'] as Iterable? ?? []),
       blockUser: (map['blockUser'] as bool?) ?? false,
       status: (map['status'] as String?) ?? 'pending',
-      createdAt: DateTime.parse(map['createdAt'] as String),
-      reviewedAt:
-          map['reviewedAt'] != null ? DateTime.parse(map['reviewedAt'] as String) : null,
+      createdAt: DateTime.tryParse((map['createdAt'] as String?) ?? '') ?? DateTime.now(),
+      reviewedAt: map['reviewedAt'] != null
+          ? DateTime.tryParse((map['reviewedAt'] as String?) ?? '')
+          : null,
     );
   }
 

@@ -149,13 +149,13 @@ class FamilyController extends GetxController {
 
     try {
       final data = await _db.getDoc('Family', familyId);
-      if (data == null) throw 'Family not found';
+      if (data == null) throw Exception('Family not found');
 
       final members = List<String>.from(data['memberIds'] as List? ?? []);
       final maxMembers = (data['maxMembers'] as int?) ?? 50;
 
-      if (members.contains(uid)) throw 'Already a member';
-      if (members.length >= maxMembers) throw 'Family is full';
+      if (members.contains(uid)) throw Exception('Already a member');
+      if (members.length >= maxMembers) throw Exception('Family is full');
 
       members.add(uid);
       await _db.updateDoc('Family', familyId, {'memberIds': members});

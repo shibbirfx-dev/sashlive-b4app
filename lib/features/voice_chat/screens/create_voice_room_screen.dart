@@ -63,12 +63,14 @@ class _CreateVoiceRoomScreenState extends State<CreateVoiceRoomScreen> {
                   colors: [
                     Color(
                       _themes.firstWhere(
-                          (t) => t['id'] == _selectedTheme,)['color'] as int,
+                          (t) => t['id'] == _selectedTheme,
+                          orElse: () => _themes.first,)['color'] as int? ?? 0xFF6C63FF,
                     ),
                     Color(
                       _themes.firstWhere(
                         (t) => t['id'] == _selectedTheme,
-                      )['color'] as int,
+                        orElse: () => _themes.first,
+                      )['color'] as int? ?? 0xFF6C63FF,
                     ).withValues(alpha: 0.5),
                   ],
                 ),
@@ -80,7 +82,8 @@ class _CreateVoiceRoomScreenState extends State<CreateVoiceRoomScreen> {
                   children: [
                     Text(
                       _themes.firstWhere(
-                          (t) => t['id'] == _selectedTheme,)['icon'] as String,
+                          (t) => t['id'] == _selectedTheme,
+                          orElse: () => _themes.first,)['icon'] as String? ?? '🎵',
                       style: const TextStyle(fontSize: 36),
                     ),
                     const SizedBox(height: 8),

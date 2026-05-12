@@ -86,7 +86,7 @@ class CheckinController extends GetxController {
         currentDay.value = data['currentDay'] as int? ?? 1;
 
         final lastCheckin = data['lastCheckinDate'] != null
-            ? DateTime.parse(data['lastCheckinDate'] as String)
+            ? DateTime.tryParse((data['lastCheckinDate'] as String?) ?? '')
             : null;
 
         if (lastCheckin != null) {

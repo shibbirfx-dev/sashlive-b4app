@@ -1032,6 +1032,8 @@ class LiveController extends GetxController {
     _pkTimer?.cancel();
     _pkSubscription?.cancel();
     _recordingTimer?.cancel();
+    _liveListSub?.cancel();
+    _liveListSub = null;
     _engine?.leaveChannel();
     _engine?.release();
     _engine = null;
@@ -1709,7 +1711,10 @@ class LiveController extends GetxController {
   Future<bool> _joinLiveMock(String liveId) async {
     final success = await _mockService!.joinLive(liveId);
     if (success) {
-      final live = _mockService!.lives.firstWhere((l) => l.id == liveId);
+      final live = _mockService!.lives.firstWhere(
+        (l) => l.id == liveId,
+        orElse: () => _mockService!.lives.first,
+      );
       currentLive.value = live;
       isHost.value = false;
       isLive.value = true;

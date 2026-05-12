@@ -84,7 +84,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
           colorText: Colors.white,
         );
       } else {
-        throw 'Failed to create post';
+        throw Exception('Failed to create post');
       }
     } catch (e) {
       Get.snackbar('Error', 'Failed to post: $e',

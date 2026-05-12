@@ -44,7 +44,10 @@ class _ProfileQrCodeScreenState extends State<ProfileQrCodeScreen>
   }
 
   Color get _styleColor {
-    return _qrStyles.firstWhere((s) => s.id == _selectedStyle).color;
+    return _qrStyles
+        .firstWhere((s) => s.id == _selectedStyle,
+            orElse: () => _qrStyles.first)
+        .color;
   }
 
   @override

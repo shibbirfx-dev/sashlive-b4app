@@ -407,7 +407,7 @@ class WalletController extends GetxController {
         });
         return true;
       } else {
-        throw response.error?.message ?? 'Purchase failed';
+        throw Exception(response.error?.message ?? 'Purchase failed');
       }
     } catch (e) {
       Get.snackbar(
