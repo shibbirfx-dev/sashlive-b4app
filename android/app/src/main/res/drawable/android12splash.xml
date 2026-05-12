@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 12+ splash screen animated icon.
+  Referenced by android:windowSplashScreenAnimatedIcon in values-v31/styles.xml
+  and values-night-v31/styles.xml.
+
+  Per Android 12 spec the icon must be a vector drawable sized 288dp × 288dp
+  with the actual artwork within the central 192dp × 192dp circle.
+  The surrounding 48dp padding is masked to a circle by the system.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="288"
+    android:viewportHeight="288">
+
+    <!-- Background circle — app primary colour #9C27B0 (deep purple) -->
+    <path
+        android:fillColor="#9C27B0"
+        android:pathData="M144,32 A112,112 0 1,1 143.999,32 Z"/>
+
+    <!-- Letter "S" — white, centred in the 192dp safe zone -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="
+          M 118,108
+          C 118,96 126,88 144,88
+          C 162,88 172,96 172,108
+          C 172,120 160,126 144,132
+          C 124,138 112,148 112,164
+          C 112,180 124,196 144,196
+          C 164,196 176,184 176,172
+          L 164,172
+          C 164,178 156,184 144,184
+          C 132,184 124,178 124,164
+          C 124,152 136,146 152,140
+          C 168,134 184,126 184,108
+          C 184,90 170,76 144,76
+          C 118,76 106,92 106,108
+          Z"/>
+</vector>

@@ -1,0 +1,56 @@
+{
+  "project_info": {
+    "project_number": "434676400601",
+    "firebase_url": "https://sashlive-15a4a-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "sashlive-15a4a",
+    "storage_bucket": "sashlive-15a4a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:434676400601:android:83300079112c84119a99c8",
+        "android_client_info": {
+          "package_name": "com.sashtech.sashlive"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "434676400601-9ki1ve0o135ddm8vdqig4v1nqcrektsg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.sashtech.sashlive",
+            "certificate_hash": "d2d669b463d083632fef8af993f952915b41bc8e"
+          }
+        },
+        {
+          "client_id": "434676400601-fcgsmclgfsgtpkumplf5qj5k15p017sk.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCbx3ohvWtAtNu82L_cd9d7HJy139u-YRo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "434676400601-fcgsmclgfsgtpkumplf5qj5k15p017sk.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "434676400601-4po6uinlg8j0eqc8hngpa72oos2fn6hg.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.sashtech.sashlive"
+              }
+            }
+          ]
+        }
+      },
+      "admob_app_id": "ca-app-pub-1265393019216726~4290760764"
+    }
+  ],
+  "configuration_version": "1"
+}
