@@ -552,21 +552,21 @@ class _StatsRow extends StatelessWidget {
             onTap: () =>
                 Get.toNamed(AppRoutes.followers, arguments: {'tab': 2}),
           ),
-          _StatsDivider(),
+          const _StatsDivider(),
           _StatsCell(
             value: _fmt(user.following),
             label: 'Following',
             onTap: () =>
                 Get.toNamed(AppRoutes.followers, arguments: {'tab': 1}),
           ),
-          _StatsDivider(),
+          const _StatsDivider(),
           _StatsCell(
             value: _fmt(user.followers),
             label: 'Followers',
             onTap: () =>
                 Get.toNamed(AppRoutes.followers, arguments: {'tab': 0}),
           ),
-          _StatsDivider(),
+          const _StatsDivider(),
           _StatsCell(
             value: _fmt(user.totalGiftsReceived),
             label: 'Visitors',
@@ -624,6 +624,8 @@ class _StatsCell extends StatelessWidget {
 }
 
 class _StatsDivider extends StatelessWidget {
+  const _StatsDivider();
+  
   @override
   Widget build(BuildContext context) {
     return Container(

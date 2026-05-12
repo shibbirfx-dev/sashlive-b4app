@@ -170,7 +170,7 @@ class WalletScreen extends StatelessWidget {
             const SizedBox(height: 24),
 
             // Coin packages promo
-            _CoinPromo(),
+            const _CoinPromo(),
             const SizedBox(height: 24),
 
             // Recent transactions
@@ -473,6 +473,8 @@ class _EarningsCard extends StatelessWidget {
 }
 
 class _CoinPromo extends StatelessWidget {
+  const _CoinPromo();
+  
   @override
   Widget build(BuildContext context) {
     return Material(

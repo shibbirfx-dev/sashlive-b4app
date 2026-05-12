@@ -13,7 +13,17 @@ include: package:flutter_lints/flutter.yaml
 analyzer:
   errors:
     undefined_prefixed_name: ignore
-
+    # Treat these as warnings instead of errors for smoother development
+    invalid_annotation_target: ignore
+    # Ignore deprecation warnings for old Flutter APIs during migration
+    deprecated_member_use_from_same_package: warning
+  exclude:
+    # Exclude generated files from analysis
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "lib/generated/**"
+    - "build/**"
+    - ".dart_tool/**"
 
 linter:
   # The lint rules applied to this project can be customized in the
@@ -28,8 +38,19 @@ linter:
   # `// ignore_for_file: name_of_lint` syntax on the line or in the file
   # producing the lint.
   rules:
-    # avoid_print: false  # Uncomment to disable the `avoid_print` rule
-    # prefer_single_quotes: true  # Uncomment to enable the `prefer_single_quotes` rule
+    # Useful lints for production code
+    avoid_print: true
+    prefer_single_quotes: true
+    prefer_const_constructors: true
+    prefer_const_literals_to_create_immutables: true
+    prefer_final_locals: true
+    avoid_unnecessary_containers: true
+    sized_box_for_whitespace: true
+    use_key_in_widget_constructors: true
+    # Disable overly strict rules
+    always_use_package_imports: false
+    sort_pub_dependencies: false
+    lines_longer_than_80_chars: false
 
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options

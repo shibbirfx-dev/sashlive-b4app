@@ -356,7 +356,7 @@ class _TopTabsRow extends StatelessWidget {
             const SizedBox(width: 6),
 
             // VIP / Shield badge icon
-            _VipShieldBtn(),
+            const _VipShieldBtn(),
           ],
         ),
       ),
@@ -366,6 +366,8 @@ class _TopTabsRow extends StatelessWidget {
 
 // ─── VIP Shield Button ────────────────────────────────────────────────────────
 class _VipShieldBtn extends StatelessWidget {
+  const _VipShieldBtn();
+  
   @override
   Widget build(BuildContext context) {
     return GestureDetector(

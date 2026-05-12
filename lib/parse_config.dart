@@ -26,12 +26,24 @@ class ParseConfig {
   // Back4App Parse Server endpoint
   static const String serverUrl = 'https://parseapi.back4app.com';
 
+  // Live Query WebSocket URL for real-time subscriptions
+  // Format: wss://<your-app-subdomain>.b4a.io
+  static const String liveQueryUrl = String.fromEnvironment(
+    'PARSE_LIVE_QUERY_URL',
+    defaultValue: 'wss://sashlive.b4a.io',
+  );
+
   // Optional: Master Key (for administrative operations - keep secure!)
   // Set via --dart-define=PARSE_MASTER_KEY=...
   static const String masterKey = String.fromEnvironment(
     'PARSE_MASTER_KEY',
     defaultValue: '',
   );
+
+  // Check if we're using placeholder credentials (dev/debug mode)
+  static bool get isUsingPlaceholders =>
+      applicationId == 'YOUR_BACK4APP_APP_ID' ||
+      clientKey == 'YOUR_BACK4APP_CLIENT_KEY';
 
   // Validate configuration — throws StateError if placeholders were not replaced.
   static void validate() {
